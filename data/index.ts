@@ -23,6 +23,7 @@ import { Loot } from "./Loot/Loot";
 import { Quests } from "./Quest/Quests";
 import { Spells } from "./Spell/Spell";
 import { Titles } from "./Title/Titles";
+import { UI } from "./UI/UI";
 
 export const std = {
     Spells : Spells,
@@ -33,5 +34,6 @@ export const std = {
     Loot: Loot,
     Items: Items,
     Creatures: Creatures,
-    Classes: Classes
+    Classes: Classes,
+    UI: UI
 }
