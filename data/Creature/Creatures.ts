@@ -16,7 +16,7 @@
  */
 import { SQL } from "wotlkdata/sql/SQLFiles";
 import { Ids } from "../Base/Ids"
-import { CreatureTemplate } from "./CreatureType";
+import { CreatureTemplate } from "./CreatureTemplate";
 
 export const Creatures = {
     createTemplate: (mod: string, id: string, parent: number) => {
