@@ -22,6 +22,7 @@ export class CellWrapper<D extends CPrim, T> extends Cell<D, T> {
         super(owner);
         this.cell = cell;
     }
+
     protected cell: Cell<D, any>;
     get(): D {
         return this.cell.get();
