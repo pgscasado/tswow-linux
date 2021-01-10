@@ -29,5 +29,4 @@ export class GameObjectQuestGiver extends GameObjectTemplate {
     get AllowMounted() { return getBroadcast(this, this.row.Data8) }
     get IsLarge() { return getBroadcast(this, this.row.Data9) }
     get ConditionID() { return getBroadcast(this, this.row.Data10) }
-    get NoMount() { return getBroadcast(this, this.row.Data11) }
 }
