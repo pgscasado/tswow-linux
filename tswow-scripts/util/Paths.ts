@@ -587,7 +587,7 @@ export function BuildPaths(pathIn: string, tdb: string) {
         }),
 
         TrinityCore: dir({
-            sol_headers: dirn('_deps/sol2-src/include',{}),
+            sol_headers: dirn('install/trinitycore/include',{}),
             lua_headers: dirn('_deps/lua-src',{}),
             bin_linux: dirn('install/trinitycore/bin',{}),
             etc_linux: dirn('install/trinitycore/etc',{}),
