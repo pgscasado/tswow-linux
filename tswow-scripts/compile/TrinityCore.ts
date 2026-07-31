@@ -276,7 +276,10 @@ export namespace TrinityCore {
                 +` -DTRACY_TIMER_FALLBACK="${!Args.hasFlag('tracy-timer-fallback',[process.argv,args1])?'ON':'OFF'}"`
                 +` -DWITH_WARNINGS=1`
                 +` -DSCRIPTS=${scripts}`;
-                buildCommand = 'make -j 4';
+                // Override with TSWOW_MAKE_JOBS for low-RAM boxes: linking
+                // TrinityCore's larger targets (e.g. libgame.so) is memory-hungry,
+                // and too many parallel link jobs can OOM a small VPS.
+                buildCommand = `make -j ${process.env.TSWOW_MAKE_JOBS || '4'}`;
                 await bpaths.TrinityCore.doIn(() => {
                     wsys.exec(setupCommand, 'inherit');
                     if(generateOnly) return;

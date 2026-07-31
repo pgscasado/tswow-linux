@@ -66,7 +66,19 @@ node -r source-map-support/register build.js
 
 This compiles TrinityCore (authserver/worldserver/scripts) and TSWoW's own
 runtime, and drops everything under `install/`. Expect ~30-40 minutes for a
-clean TrinityCore compile.
+clean TrinityCore compile on a reasonably-specced machine (4+ cores, 8+GB RAM).
+
+On a small box (e.g. 2 vCPU / 4GB RAM), set `TSWOW_MAKE_JOBS` to something
+low before running the build — otherwise the linker can get OOM-killed partway
+through linking TrinityCore's larger targets (`libgame.so` in particular):
+
+```
+export TSWOW_MAKE_JOBS=2
+```
+
+`setup-ubuntu.sh` also creates a swapfile as a backstop, but on very small
+machines that's not a substitute for lowering parallelism — expect a slower,
+several-hour build instead of ~30-40 minutes.
 
 **First run only:** it will pause asking for a TDB world-database dump at a
 path like `build/TDB_full_world_335.<version>.sql`. Download the matching

@@ -13,6 +13,22 @@ apt-get install -y \
     libmariadb-dev libssl-dev libbz2-dev libreadline-dev libncurses-dev \
     libboost-all-dev mariadb-server p7zip-full gdb
 
+# On low-RAM boxes, linking TrinityCore's larger targets (e.g. libgame.so)
+# with several parallel jobs can OOM without swap as a safety net. Skips
+# cleanly if swap already exists (e.g. re-running this script, or the VPS
+# provider already set one up). Size is overridable: SWAP_SIZE=8G bash setup-ubuntu.sh
+SWAP_SIZE="${SWAP_SIZE:-4G}"
+if [ "$(swapon --show | wc -l)" -eq 0 ] && [ ! -f /swapfile ]; then
+    fallocate -l "$SWAP_SIZE" /swapfile
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+    grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+    echo "Created ${SWAP_SIZE} swapfile at /swapfile"
+else
+    echo "Swap already present, skipping swapfile creation."
+fi
+
 # Ubuntu only ships mariadb_config; TrinityCore's CMake looks for mysql_config.
 if [ ! -e /usr/bin/mysql_config ]; then
     ln -s /usr/bin/mariadb_config /usr/bin/mysql_config
@@ -42,4 +58,10 @@ Next, as your normal user (NOT root):
        bash build-openssl-1.1.sh
 
   Then continue with SETUP.md section 3 onward.
+
+  On a small box (e.g. 2 vCPU / 4GB RAM), lower the build's parallelism to
+  avoid the linker getting OOM-killed:
+       export TSWOW_MAKE_JOBS=2
+  before running build.js (section 4). Slower, but safe. The swapfile set up
+  above is a backstop, not a substitute for this on very small machines.
 EOF
