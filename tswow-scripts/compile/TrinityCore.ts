@@ -262,6 +262,12 @@ export namespace TrinityCore {
                 // TODO: Set up optimization flags for o0 as debug and o3 as release
                 setupCommand = `cmake ${relSource}`
                 +` -DCMAKE_INSTALL_PREFIX=${relInstall}`
+                +` -DCONF_DIR=${bpaths.TrinityCore.join('install','trinitycore','etc').abs().get()}`
+                // Use our vendored, pre-patched sol2 (upstream sol2 @ pinned commit fails to
+                // compile under Clang: address-of-overloaded-function ambiguity on template
+                // member functions whose noexcept-specifier is conditional. See vendor/sol2's
+                // function_types.hpp for the lambda-trampoline fix.
+                +` -DFETCHCONTENT_SOURCE_DIR_SOL2=${spaths.vendor.sol2.abs().get()}`
                 +` -DCMAKE_C_COMPILER=/usr/bin/clang`
                 +` -DCMAKE_CXX_COMPILER=/usr/bin/clang++`
                 +` -DBUILD_SHARED_LIBS="ON"`

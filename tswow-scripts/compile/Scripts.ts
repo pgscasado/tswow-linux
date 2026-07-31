@@ -48,7 +48,7 @@ export namespace Scripts {
             )
 
             if(!isInteractive) {
-                wsys.execIn(buildDir,'tsc','inherit')
+                wsys.execIn(buildDir,`node "${spaths.node_modules.typescript_js.abs().get()}"`,'inherit')
             } else {
                 watchTsc(
                       'node'

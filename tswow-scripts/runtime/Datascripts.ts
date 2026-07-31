@@ -185,7 +185,7 @@ export class Datascripts {
             term.debug('datascripts', `Compiling datascripts at ${this.path.abs().get()}`)
             wsys.execIn(
                 this.path.dirname().get()
-                , `${NpxExecutable} swc datascripts -d datascripts/build --sync`,'inherit'
+                , `node "${ipaths.node_modules.swc_js.abs().get()}" datascripts -d datascripts/build --sync`,'inherit'
             )
         } catch(err) {
             this.path.swcrc.remove();
@@ -197,7 +197,7 @@ export class Datascripts {
     compileTypes(declare: boolean) {
         term.log(this.logName(),`Compiling types for ${this.path}`)
         try {
-            wsys.execIn(this.path.get(),`${NpxExecutable} tsc`,'inherit');
+            wsys.execIn(this.path.get(),`node "${ipaths.node_modules.typescript_js.abs().get()}"`,'inherit');
         } catch(error) {
             // error printed by tsc
         }

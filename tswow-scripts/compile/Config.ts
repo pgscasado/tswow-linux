@@ -68,7 +68,7 @@ export namespace Config {
 
         // Serverside lua includes
         spaths.misc.install_config.include_lua.copy(bpaths.include_lua),
-        wsys.execIn(bpaths.include_lua,'tstl')
+        wsys.execIn(bpaths.include_lua,`node "${ipaths.node_modules.tstl_js.abs().get()}"`)
         bpaths.include_lua.iterate('RECURSE','FILES','FULL', node => {
             if(['.ts','.json'].find(x=>node.endsWith(x))) {
                 return;
@@ -97,7 +97,7 @@ export namespace Config {
                 "noImplicitSelf": true,
             }
         })
-        wsys.execIn(bpaths.lua_events, 'tstl')
+        wsys.execIn(bpaths.lua_events, `node "${ipaths.node_modules.tstl_js.abs().get()}"`)
         bpaths.lua_events.events_lua.copy(
             ipaths.bin.include_addon.Events_lua)
         bpaths.lua_events.lualib_bundle.copy(

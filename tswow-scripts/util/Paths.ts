@@ -264,9 +264,10 @@ export function InstallPath(pathIn: string, tdb: string) {
             snippets_out: file('tswow-generated.json.code-snippets')
         }),
         node_modules: dir({
-            typescript_js: file('typescript/lib/tsc'),
+            typescript_js: file('typescript/bin/tsc'),
             tstl_decorators: file('typescript-to-lua/dist/transformation/visitors/class/decorators.js'),
             tstl_js: file('typescript-to-lua/dist/tstl.js'),
+            swc_js: file('@swc/cli/bin/swc.js'),
             wow: dir({
                 data: dir({
                     index: file('index.js')
@@ -690,7 +691,7 @@ export function SourcePaths(pathIn: string) {
         package_json: file('package.json'),
         package_lock_json: file('package-lock.json'),
         node_modules: dir({
-            typescript_js: file('typescript/lib/tsc'),
+            typescript_js: file('typescript/bin/tsc'),
         }),
         misc: dir({
             mpqbuilder: dir({}),
@@ -730,6 +731,9 @@ export function SourcePaths(pathIn: string) {
                     custom: dir({})
                 })
             }),
+        }),
+        vendor: dir({
+            sol2: dir({}),
         }),
         tswow_scripts: dirn('tswow-scripts', {
             sql: dir({}),
