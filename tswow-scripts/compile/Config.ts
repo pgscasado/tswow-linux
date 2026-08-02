@@ -28,6 +28,7 @@ export namespace Config {
         term.log('build','Creating config files');
 
         // Create node package
+        const existingScripts = ipaths.package_json.readJson({}).scripts || {};
         const package_json = {
             name: 'tswow',
             version: '0.13.0',
@@ -35,6 +36,7 @@ export namespace Config {
             dependencies: spaths.package_json.readJson({}).dependencies,
             devDependencies: spaths.package_json.readJson({}).devDependencies,
             scripts: {
+                  ...existingScripts,
                   start:
                       `node start`
             },
