@@ -77,6 +77,13 @@ std::filesystem::path TSLua::FindLuaModule(std::string target)
 void TSLua::load_bindings(sol::state& ztate)
 {
     state.open_libraries(sol::lib::base, sol::lib::table, sol::lib::string, sol::lib::math);
+    // TSWorldPacket must be registered before load_player_methods() - TSPlayer::SendPacketPlayer
+    // takes a TSWorldPacket parameter, and registering that overload before TSWorldPacket's own
+    // usertype exists in the sol state silently drops SendPacketPlayer from TSPlayer's metatable
+    // (confirmed live: every other method registered immediately before/after it binds fine,
+    // only SendPacketPlayer - the one referencing the not-yet-registered TSWorldPacket - is
+    // missing at runtime).
+    load_world_packet_methods(state);
     load_worldentity_methods(state);
     load_creature_methods(state);
     load_creature_template_methods(state);
@@ -95,7 +102,6 @@ void TSLua::load_bindings(sol::state& ztate)
     load_channel_methods(state);
     load_corpse_methods(state);
     load_packet_methods(state);
-    load_world_packet_methods(state);
     load_damage_metods(state);
     load_group_methods(state);
     load_guild_methods(state);

@@ -188,6 +188,10 @@ void TSLua::load_player_methods(sol::state& state)
           [](TSPlayer& player, uint32 entry) { return player.SendItemQueryPacket(entry); }
         , [](TSPlayer& player, TSItemTemplate item) { return player.SendItemQueryPacket(item); }
     ));
+    ts_player.set_function("SendPacketPlayer", sol::overload(
+          [](TSPlayer& player, TSWorldPacket data, bool selfOnly) { return player.SendPacketPlayer(data, selfOnly); }
+        , [](TSPlayer& player, std::shared_ptr<TSWorldPacket> data, bool selfOnly) { return player.SendPacketPlayer(data, selfOnly); }
+    ));
     LUA_FIELD(ts_player, TSPlayer, SendSpiritResurrect);
     LUA_FIELD(ts_player, TSPlayer, SendTabardVendorActivate);
     LUA_FIELD(ts_player, TSPlayer, SendShowBank);
