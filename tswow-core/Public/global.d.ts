@@ -5759,6 +5759,19 @@ declare interface TSWorldObject extends TSObject, TSWorldEntityProvider<TSWorldO
     GetFactionTemplate(): TSFactionTemplate
     GetMapHeight(x: TSNumber<float>, y: TSNumber<float>, z: TSNumber<float>): TSNumber<float>
     GetFloorZ(): TSNumber<float>;
+
+    /**
+     * Computes a navmesh path from this object's position without moving it.
+     * At most 74 points (~4yd apart, or corners only when `straight`).
+     * @param forceDest end exactly at x,y,z even when it's off the navmesh
+     */
+    CalculatePath(x: float, y: float, z: float, forceDest: bool, straight: bool): TSPathResult
+}
+
+declare class TSPathResult {
+    /** PathType flags: 1 normal, 2 shortcut, 4 incomplete, 8 no path, 0x10 not using path, 0x20 short (hit the point limit), 0x40/0x80 start/end far from the navmesh */
+    GetType(): TSNumber<uint32>
+    GetPoints(): TSArray<TSPosition>
 }
 
 declare interface TSWorldObjectCollection {

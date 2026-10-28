@@ -39,6 +39,7 @@
 #include "TSItem.h"
 #include "TSMainThreadContext.h"
 #include "TSGUID.h"
+#include "PathGenerator.h"
 
 TSWorldObject::TSWorldObject(WorldObject *objIn)
     : TSObject(objIn)
@@ -1360,4 +1361,43 @@ TSNumber<float> TSWorldObject::GetMapHeight(TSNumber<float> x, TSNumber<float> y
 TSNumber<float> TSWorldObject::GetFloorZ()
 {
     return obj->GetFloorZ();
+}
+
+/**
+ * Computes a navmesh path from this object's position to x,y,z without moving it.
+ * At most 74 points (~4yd apart, or corners only when `straight`); longer routes come back with PATHFIND_SHORT.
+ */
+TSPathResult TSWorldObject::CalculatePath(float x, float y, float z, bool forceDest, bool straight)
+{
+    PathGenerator path(obj);
+    path.SetUseStraightPath(straight);
+    path.CalculatePath(x, y, z, forceDest);
+    // TSArray<TSPosition>() won't compile: TSPosition has no default constructor
+    std::vector<TSPosition> points;
+    points.reserve(path.GetPath().size());
+    for (G3D::Vector3 const& p : path.GetPath())
+    {
+        points.emplace_back(obj->GetMapId(), p.x, p.y, p.z, 0);
+    }
+    return TSPathResult(path.GetPathType(), TSArray<TSPosition>(points));
+}
+
+TSPathResult::TSPathResult(uint32 type, TSArray<TSPosition> points)
+    : m_type(type)
+    , m_points(points)
+{}
+
+TSNumber<uint32> TSPathResult::GetType()
+{
+    return m_type;
+}
+
+TSArray<TSPosition> TSPathResult::GetPoints()
+{
+    return m_points;
+}
+
+TSLua::Array<TSPosition> TSPathResult::LGetPoints()
+{
+    return sol::as_table(*m_points.vec);
 }

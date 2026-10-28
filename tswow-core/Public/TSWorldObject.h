@@ -40,6 +40,21 @@ class TSGUID;
 
 class TSFactionTemplate;
 
+// Result of TSWorldObject::CalculatePath; type holds TrinityCore PathType flags
+class TC_GAME_API TSPathResult {
+public:
+    TSPathResult(uint32 type, TSArray<TSPosition> points);
+    TSPathResult* operator->() { return this; }
+    std::string stringify(int indention = 0) { return "TSPathResult"; }
+    TSNumber<uint32> GetType();
+    TSArray<TSPosition> GetPoints();
+private:
+    friend class TSLua;
+    uint32 m_type;
+    TSArray<TSPosition> m_points;
+    TSLua::Array<TSPosition> LGetPoints();
+};
+
 class TC_GAME_API TSWorldObject : public TSObject, public TSWorldEntityProvider<TSWorldObject> {
 public:
     WorldObject* obj;
@@ -170,6 +185,7 @@ public:
     void DoDelayed(std::function<void(TSWorldObject, TSMainThreadContext)> callback);
     TSNumber<float> GetMapHeight(TSNumber<float> x, TSNumber<float> y, TSNumber<float> z);
     TSNumber<float> GetFloorZ();
+    TSPathResult CalculatePath(float x, float y, float z, bool forceDest, bool straight);
 private:
     friend class TSLua;
     void LDoDelayed(sol::protected_function callback);

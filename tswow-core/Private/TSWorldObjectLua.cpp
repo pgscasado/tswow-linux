@@ -10,6 +10,10 @@
 
 void TSLua::load_world_object_methods(sol::state& state)
 {
+    auto ts_pathresult = state.new_usertype<TSPathResult>("TSPathResult");
+    LUA_FIELD(ts_pathresult, TSPathResult, GetType);
+    ts_pathresult.set_function("GetPoints", &TSPathResult::LGetPoints);
+
     auto ts_worldobject = state.new_usertype<TSWorldObject>("TSWorldObject", sol::base_classes, sol::bases<TSObject,TSWorldEntityProvider<TSWorldObject>, TSEntityProvider>());
     load_world_entity_methods_t<TSWorldObject>(state, ts_worldobject, "TSWorldObject");
 
@@ -23,6 +27,7 @@ void TSLua::load_world_object_methods(sol::state& state)
     LUA_FIELD_OVERLOAD_RET_0_4(ts_worldobject, TSWorldObject, GetNearestCreature, float, uint32, uint32, uint32);
 
     LUA_FIELD(ts_worldobject, TSWorldObject, GetDistance);
+    LUA_FIELD(ts_worldobject, TSWorldObject, CalculatePath);
     LUA_FIELD(ts_worldobject, TSWorldObject, IsOutdoors);
     LUA_FIELD(ts_worldobject, TSWorldObject, GetDistanceToPoint);
     LUA_FIELD(ts_worldobject, TSWorldObject, GetDistance2d);
