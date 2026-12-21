@@ -444,6 +444,23 @@ TSNumber<float> TSItemTemplate::GetLevelScalePlateau(uint32 index) {
 TSNumber<int32> TSItemTemplate::GetScaledStatValue(uint32 index, uint32 level) {
     return index < MAX_ITEM_PROTO_STATS ? info->GetScaledStatValue(index, level) : 0;
 }
+// @tswow-begin level-scaled armor
+void TSItemTemplate::SetLevelScaleArmorPlateau(float value) {
+    info->LevelScaleArmorPlateau = value;
+}
+TSNumber<float> TSItemTemplate::GetLevelScaleArmorPlateau() {
+    return info->LevelScaleArmorPlateau;
+}
+void TSItemTemplate::SetLevelScaleArmorCurve(float value) {
+    info->LevelScaleArmorCurve = value;
+}
+TSNumber<float> TSItemTemplate::GetLevelScaleArmorCurve() {
+    return info->LevelScaleArmorCurve;
+}
+TSNumber<int32> TSItemTemplate::GetScaledArmorValue(uint32 level) {
+    return info->GetScaledArmorValue(level);
+}
+// @tswow-end
 TSNumber<float> TSItemTemplate::GetDamageMinA() { return info->Damage[0].DamageMin; }
 void TSItemTemplate::SetDamageMinA(float value) {
     info->Damage[0].DamageMin = value;

@@ -106,6 +106,11 @@ public:
     void SetLevelScalePlateau(uint32 index, float value);
     TSNumber<float> GetLevelScalePlateau(uint32 index);
     TSNumber<int32> GetScaledStatValue(uint32 index, uint32 level);
+    void SetLevelScaleArmorPlateau(float value);
+    TSNumber<float> GetLevelScaleArmorPlateau();
+    void SetLevelScaleArmorCurve(float value);
+    TSNumber<float> GetLevelScaleArmorCurve();
+    TSNumber<int32> GetScaledArmorValue(uint32 level);
     TSNumber<uint32> GetArmor();
     void SetArmor(int32 value);
     TSNumber<uint32> GetHolyRes();
