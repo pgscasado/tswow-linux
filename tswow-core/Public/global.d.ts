@@ -7699,6 +7699,22 @@ declare interface TSItemTemplate extends TSEntityProvider {
     SetStatType(index: uint32, value: uint32): void
     GetStatValue(index: uint32): TSNumber<int32>
     SetStatValue(index: uint32, value: int32): void
+    /**
+     * Scales every stat with the wearer's level: stat i = Y_i + (plateau_i - Y_i) * t^(1/curve_i),
+     * t = (min(endLevel, level) - startLevel) / (endLevel - startLevel). Re-applied on level up.
+     * The first call sets plateaus to the current stats and curves to 0.61 (primaries) / 0.47 (secondaries).
+     * endLevel <= startLevel turns it off. Set before players equip the item: changing it on equipped items
+     * leaves stats off by the difference until re-equip.
+     */
+    SetLevelScaling(startLevel: uint8, endLevel: uint8): void
+    GetLevelScaleStart(): TSNumber<uint8>
+    GetLevelScaleEnd(): TSNumber<uint8>
+    SetLevelScaleCurve(index: uint32, value: float): void
+    GetLevelScaleCurve(index: uint32): TSNumber<float>
+    SetLevelScalePlateau(index: uint32, value: float): void
+    GetLevelScalePlateau(index: uint32): TSNumber<float>
+    /** The value stat `index` has for a wearer of this level. */
+    GetScaledStatValue(index: uint32, level: uint32): TSNumber<int32>
     GetDamageMinA(): TSNumber<float>
     SetDamageMinA(value: float):void
     GetDamageMinB(): TSNumber<float>

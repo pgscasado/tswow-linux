@@ -129,6 +129,14 @@ void TSLua::load_itemtemplate_methods(sol::state& state)
     LUA_FIELD(ts_itemtemplate, TSItemTemplate, GetStatsCount);
     LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetStatsCount);
     LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetScalingStatValue);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetLevelScaling);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, GetLevelScaleStart);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, GetLevelScaleEnd);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetLevelScaleCurve);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, GetLevelScaleCurve);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetLevelScalePlateau);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, GetLevelScalePlateau);
+    LUA_FIELD(ts_itemtemplate, TSItemTemplate, GetScaledStatValue);
     LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetArmor);
     LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetHolyRes);
     LUA_FIELD(ts_itemtemplate, TSItemTemplate, SetFireRes);

@@ -413,6 +413,37 @@ void TSItemTemplate::SetStatValue(uint32 index, int32 value) {
     info->ItemStat[index].ItemStatValue = value;
     info->m_isDirty = true;
 }
+// First call seeds plateaus from the current stats (flat until set) and curves 0.61 primaries / 0.47 secondaries; endLevel <= startLevel turns scaling off.
+void TSItemTemplate::SetLevelScaling(uint8 startLevel, uint8 endLevel) {
+    if (!info->HasLevelScale())
+        for (uint32 i = 0; i < MAX_ITEM_PROTO_STATS; ++i)
+        {
+            uint32 const type = info->ItemStat[i].ItemStatType;
+            info->LevelScalePlateau[i] = float(info->ItemStat[i].ItemStatValue);
+            info->LevelScaleCurve[i] = type >= ITEM_MOD_AGILITY && type <= ITEM_MOD_STAMINA ? 0.61f : 0.47f;
+        }
+    info->LevelScaleStart = startLevel;
+    info->LevelScaleEnd = endLevel;
+}
+TSNumber<uint8> TSItemTemplate::GetLevelScaleStart() { return info->LevelScaleStart; }
+TSNumber<uint8> TSItemTemplate::GetLevelScaleEnd() { return info->LevelScaleEnd; }
+void TSItemTemplate::SetLevelScaleCurve(uint32 index, float value) {
+    if (index < MAX_ITEM_PROTO_STATS)
+        info->LevelScaleCurve[index] = value;
+}
+TSNumber<float> TSItemTemplate::GetLevelScaleCurve(uint32 index) {
+    return index < MAX_ITEM_PROTO_STATS ? info->LevelScaleCurve[index] : 0.f;
+}
+void TSItemTemplate::SetLevelScalePlateau(uint32 index, float value) {
+    if (index < MAX_ITEM_PROTO_STATS)
+        info->LevelScalePlateau[index] = value;
+}
+TSNumber<float> TSItemTemplate::GetLevelScalePlateau(uint32 index) {
+    return index < MAX_ITEM_PROTO_STATS ? info->LevelScalePlateau[index] : 0.f;
+}
+TSNumber<int32> TSItemTemplate::GetScaledStatValue(uint32 index, uint32 level) {
+    return index < MAX_ITEM_PROTO_STATS ? info->GetScaledStatValue(index, level) : 0;
+}
 TSNumber<float> TSItemTemplate::GetDamageMinA() { return info->Damage[0].DamageMin; }
 void TSItemTemplate::SetDamageMinA(float value) {
     info->Damage[0].DamageMin = value;

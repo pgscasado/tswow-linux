@@ -98,6 +98,14 @@ public:
     void SetScalingStatDistribution(uint32 value);
     TSNumber<uint32> GetScalingStatValue();
     void SetScalingStatValue(uint32 value);
+    void SetLevelScaling(uint8 startLevel, uint8 endLevel);
+    TSNumber<uint8> GetLevelScaleStart();
+    TSNumber<uint8> GetLevelScaleEnd();
+    void SetLevelScaleCurve(uint32 index, float value);
+    TSNumber<float> GetLevelScaleCurve(uint32 index);
+    void SetLevelScalePlateau(uint32 index, float value);
+    TSNumber<float> GetLevelScalePlateau(uint32 index);
+    TSNumber<int32> GetScaledStatValue(uint32 index, uint32 level);
     TSNumber<uint32> GetArmor();
     void SetArmor(int32 value);
     TSNumber<uint32> GetHolyRes();
