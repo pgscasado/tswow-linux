@@ -460,6 +460,22 @@ TSNumber<float> TSItemTemplate::GetLevelScaleArmorCurve() {
 TSNumber<int32> TSItemTemplate::GetScaledArmorValue(uint32 level) {
     return info->GetScaledArmorValue(level);
 }
+// @tswow-begin level-scaled weapon damage
+void TSItemTemplate::SetLevelScaleDamageMin(uint32 index, float value) {
+    if (index < MAX_ITEM_PROTO_DAMAGES)
+        info->LevelScaleDamageMin[index] = value;
+}
+TSNumber<float> TSItemTemplate::GetLevelScaleDamageMin(uint32 index) {
+    return index < MAX_ITEM_PROTO_DAMAGES ? info->LevelScaleDamageMin[index] : 0.f;
+}
+void TSItemTemplate::SetLevelScaleDamageMax(uint32 index, float value) {
+    if (index < MAX_ITEM_PROTO_DAMAGES)
+        info->LevelScaleDamageMax[index] = value;
+}
+TSNumber<float> TSItemTemplate::GetLevelScaleDamageMax(uint32 index) {
+    return index < MAX_ITEM_PROTO_DAMAGES ? info->LevelScaleDamageMax[index] : 0.f;
+}
+// @tswow-end
 // @tswow-end
 TSNumber<float> TSItemTemplate::GetDamageMinA() { return info->Damage[0].DamageMin; }
 void TSItemTemplate::SetDamageMinA(float value) {

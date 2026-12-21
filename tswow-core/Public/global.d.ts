@@ -7727,6 +7727,15 @@ declare interface TSItemTemplate extends TSEntityProvider {
     GetLevelScaleArmorCurve(): TSNumber<float>
     /** The armor the item grants a wearer of this level. */
     GetScaledArmorValue(level: uint32): TSNumber<int32>
+    /**
+     * Scales the weapon's damage like the armor law: damage = Damage[index] + (plateau - Damage[index]) * t
+     * linear over the SetLevelScaling window (t = (min(endLevel, level) - startLevel) / (endLevel - startLevel)).
+     * A plateau <= the item's own damage keeps the base damage. Set before players equip the item.
+     */
+    SetLevelScaleDamageMin(index: uint32, value: float): void
+    GetLevelScaleDamageMin(index: uint32): TSNumber<float>
+    SetLevelScaleDamageMax(index: uint32, value: float): void
+    GetLevelScaleDamageMax(index: uint32): TSNumber<float>
     GetDamageMinA(): TSNumber<float>
     SetDamageMinA(value: float):void
     GetDamageMinB(): TSNumber<float>

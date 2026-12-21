@@ -111,6 +111,10 @@ public:
     void SetLevelScaleArmorCurve(float value);
     TSNumber<float> GetLevelScaleArmorCurve();
     TSNumber<int32> GetScaledArmorValue(uint32 level);
+    void SetLevelScaleDamageMin(uint32 index, float value);
+    TSNumber<float> GetLevelScaleDamageMin(uint32 index);
+    void SetLevelScaleDamageMax(uint32 index, float value);
+    TSNumber<float> GetLevelScaleDamageMax(uint32 index);
     TSNumber<uint32> GetArmor();
     void SetArmor(int32 value);
     TSNumber<uint32> GetHolyRes();
